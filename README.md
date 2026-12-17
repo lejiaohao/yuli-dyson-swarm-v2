@@ -8,7 +8,7 @@ On the Kardashev scale, a Type II civilisation uses power comparable to the lumi
 
 **Yuli explores how a Dyson swarm could deliver stellar-scale power by laser.** Using the Sun as a reference, we model a swarm of independently orbiting installations. We follow the light from the collector mirrors to the downstream receiver, calculating the power transmitted, waste heat generated and equipment required at each stage. We can also work backwards from a power target and a service life to estimate the performance required of the mirrors, solar cells, lasers and radiators.
 
-The name *Yuli* comes from an ancient Chinese military formation. The staggered arrangement of clusters in neighbouring orbits recalls a shoal of fish, with rows of mirror slats like overlapping scales.
+The name *Yuli* (`鱼丽`) comes from an ancient Chinese formation `鱼丽之阵`. The staggered arrangement of clusters in neighbouring orbits recalls a shoal of fish, with rows of mirror slats like overlapping scales.
 
 ## Why separate collection from conversion?
 
