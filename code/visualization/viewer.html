@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#121a20"><title>Yuli Dyson Swarm v2 · 3D engineering atlas</title>
+<style>
+:root{
+  color-scheme:dark;
+  --fg:#eef0ed;
+  --muted:#a5b0b1;
+  --gold:#ecbb7c;
+  --line:#344047;
+  --panel:#172126;
+  --ink:#10191e;
+  --sans:'Inter',
+  'Noto Sans CJK SC',
+  'Microsoft YaHei',
+  'PingFang SC',
+  sans-serif;
+  --mono:'IBM Plex Mono',
+  'SFMono-Regular',
+  Consolas,
+  monospace
+}
+*{
+  box-sizing:border-box
+}
+html,body{
+  margin:0
+}
+body{
+  background:var(--ink);
+  color:var(--fg);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.5
+}
+button,select{
+  font:inherit;
+  color:inherit
+}
+button{
+  cursor:pointer
+}
+button:focus-visible,select:focus-visible,canvas:focus-visible,summary:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:3px
+}
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed
+}
+svg{
+  display:block;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.55;
+  stroke-linecap:round;
+  stroke-linejoin:round
+}.app{
+  height:100dvh;
+  min-height:540px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden
+}.head{
+  height:72px;
+  flex:none;
+  background:#151f24;
+  border-bottom:1px solid #344047;
+  display:grid;
+  align-items:center;
+  grid-template-columns:minmax(205px,1fr) auto minmax(90px,1fr);
+  padding:0 25px;
+  gap:12px;
+  z-index:3
+}.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  white-space:nowrap
+}.brand svg{
+  width:36px;
+  height:36px;
+  color:var(--gold);
+  stroke-width:1.5
+}.brand strong{
+  font-size:19px;
+  font-weight:650;
+  letter-spacing:.06em
+}.brand span{
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--muted);
+  border-left:1px solid #536064;
+  margin-left:10px;
+  padding-left:10px
+}.tabs{
+  display:flex;
+  align-items:stretch;
+  height:100%;
+  gap:13px
+}.tab{
+  white-space:nowrap;
+  background:transparent;
+  border:0;
+  border-bottom:2px solid transparent;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  color:#aab6b7;
+  padding:1px 9px 0;
+  font-size:14px
+}.tab svg{
+  width:17px;
+  height:17px
+}.tab[aria-selected=true]{
+  border-bottom-color:var(--gold);
+  color:#f5d5aa
+}.tab:hover{
+  color:#fff
+}.actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:6px
+}.icon-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;
+  height:36px;
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:6px;
+  color:#b8c3c3
+}.icon-btn svg{
+  width:19px;
+  height:19px
+}.icon-btn:hover,.icon-btn[aria-pressed=true]{
+  background:#334046;
+  color:#ffe3b8
+}.body{
+  display:flex;
+  flex:1;
+  min-height:0
+}.stage{
+  position:relative;
+  flex:1;
+  min-width:0;
+  isolation:isolate;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 18% 14%,#344247 0%,#1e3037 24%,rgba(20,32,40,.85) 48%,#0a131a 92%)
+}.stage:before{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  opacity:.26;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='203' height='193' viewBox='0 0 203 193'%3E%3Cg fill='%23dbe8ed'%3E%3Ccircle cx='19' cy='13' r='.7' opacity='.55'/%3E%3Ccircle cx='97' cy='41' r='.65' opacity='.7'/%3E%3Ccircle cx='161' cy='119' r='.7' opacity='.6'/%3E%3Ccircle cx='39' cy='162' r='.65' opacity='.7'/%3E%3Ccircle cx='187' cy='24' r='.5' opacity='.6'/%3E%3C/g%3E%3C/svg%3E")
+}.heading{
+  position:absolute;
+  left:clamp(18px,3.4vw,52px);
+  top:clamp(18px,3.1vh,39px);
+  pointer-events:none;
+  z-index:1
+}.heading h1{
+  font-size:clamp(25px,2.42vw,37px);
+  letter-spacing:.08em;
+  font-weight:550;
+  line-height:1.25;
+  margin:0 0 9px;
+  text-shadow:0 1px 18px #101b23
+}.scene-caption{
+  font-size:12px;
+  letter-spacing:.09em;
+  color:#b8c5c8;
+  font-family:var(--mono)
+}.viewstatus{
+  position:absolute;
+  right:22px;
+  top:25px;
+  pointer-events:none;
+  color:#a4b3b6;
+  font-size:12px;
+  display:flex;
+  align-items:center;
+  gap:6px
+}.focus-select{
+  max-width:166px;
+  appearance:auto;
+  background:#1a282d;
+  color:#d4dad6;
+  border:1px solid #49565a;
+  border-radius:5px;
+  font-size:12px;
+  padding:5px 3px;
+  pointer-events:auto;
+  cursor:pointer
+}.viewstatus{
+  align-items:center
+}.viewstatus i{
+  width:5px;
+  height:5px;
+  background:var(--gold);
+  border-radius:50%
+}
+#viewport{
+  width:100%;
+  height:100%;
+  display:block;
+  touch-action:none;
+  cursor:grab
+}
+#viewport:active{
+  cursor:grabbing
+}.stage-foot{
+  position:absolute;
+  bottom:21px;
+  left:clamp(18px,3.4vw,52px);
+  right:18px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  pointer-events:none;
+  gap:10px
+}.ruler{
+  font:12px var(--mono);
+  color:#ced5d2;
+  white-space:nowrap;
+  text-shadow:0 1px 4px #000
+}.ruler-line{
+  height:7px;
+  margin-top:4px;
+  border:1px solid #bcc6c4;
+  border-top:0;
+  position:relative
+}.ruler-line:after{
+  content:'';
+  position:absolute;
+  height:4px;
+  left:50%;
+  bottom:0;
+  border-left:1px solid #bcc6c4
+}.toolbar{
+  pointer-events:auto;
+  background:rgba(19,30,35,.93);
+  border:1px solid #455259;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  padding:3px;
+  box-shadow:0 5px 20px #07111750
+}.toolbar select{
+  font-size:13px;
+  background:transparent;
+  border:0;
+  border-right:1px solid #455259;
+  margin:0 2px;
+  padding:6px 5px 6px 7px;
+  min-width:90px;
+  cursor:pointer
+}.toolbar option{
+  color:#eaf0ef;
+  background:#1c282e
+}.toolbar .icon-btn{
+  width:32px;
+  height:32px
+}.toolbar .icon-btn svg{
+  width:16px;
+  height:16px
+}.stage-note{
+  position:absolute;
+  bottom:77px;
+  left:clamp(18px,3.4vw,52px);
+  max-width:min(440px,70%);
+  background:#17242be8;
+  border:1px solid #526169;
+  color:#e1e8e5;
+  border-radius:7px;
+  padding:8px 13px;
+  font-size:13px;
+  display:none;
+  z-index:2
+}.stage-note.show{
+  display:block
+}.nogl{
+  display:none;
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  background:#152127;
+  padding:20px;
+  border:1px solid #566267
+}.inspector{
+  background:linear-gradient(110deg,#1d282c,#192328 50%,#152026);
+  width:clamp(268px,23vw,328px);
+  border-left:1px solid #3e4a50;
+  overflow:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#48575b transparent;
+  padding:24px 22px 18px;
+  flex:none
+}.section{
+  border-bottom:1px solid #354147;
+  padding-bottom:20px;
+  margin-bottom:20px
+}.section:last-child{
+  border:0;
+  margin-bottom:0;
+  padding-bottom:0
+}.section h2{
+  font-weight:600;
+  font-size:14px;
+  letter-spacing:.09em;
+  margin:0 0 13px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:#f0efea
+}.section h2 svg{
+  width:17px;
+  height:17px;
+  color:var(--gold)
+}.metric{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  border-top:1px solid #32404670;
+  padding:7px 0;
+  font-size:14px;
+  color:var(--muted)
+}.metric:first-child{
+  border:0
+}.metric b{
+  font:normal 14px var(--mono);
+  color:#e2ebea;
+  text-align:right
+}.metric b sup{
+  font-size:10px
+}.metric b .sp{
+  font-family:var(--sans)
+}.group{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 7px;
+  background:transparent;
+  border:0;
+  border-radius:5px;
+  text-align:left;
+  color:#d6dedd;
+  font-size:14px
+}.group:hover{
+  background:#2a373c
+}.group .sw{
+  width:22px;
+  height:9px;
+  border:1px solid #ffffff47;
+  border-radius:2px;
+  transform:skewX(-28deg);
+  flex:none
+}.group .gname{
+  flex:1
+}.group .eye{
+  color:#a2b5b6
+}.group svg{
+  width:17px;
+  height:17px
+}.group[aria-pressed=false]{
+  color:#87979c
+}.group[aria-pressed=false] .sw{
+  opacity:.38
+}.caption{
+  color:#b9c5c5;
+  font-size:14px;
+  line-height:1.8;
+  margin:0
+}.aux{
+  font-size:12px;
+  color:#94a5aa;
+  margin:9px 0 0
+}.legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 14px;
+  margin:10px 0 0;
+  font-size:12px;
+  color:#bdc7c8
+}.legend b{
+  display:inline-block;
+  width:15px;
+  height:2px;
+  vertical-align:middle;
+  margin-right:6px
+}.help{
+  display:none;
+  position:absolute;
+  right:20px;
+  top:13px;
+  z-index:6;
+  width:268px;
+  padding:18px;
+  background:#1c282f;
+  border:1px solid #657275;
+  border-radius:8px;
+  box-shadow:0 8px 44px #05101888
+}.help.open{
+  display:block
+}.help h2{
+  font-size:16px;
+  margin:0 0 12px
+}.help div{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:4px 0;
+  font-size:13px;
+  color:#becacb
+}.help div span:last-child{
+  color:#fff
+}.help button{
+  float:right;
+  margin:-9px -8px 0 0
+}.sronly{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap
+}.brand .smallmark{
+  display:none
+}
+button svg{
+  pointer-events:none
+}
+@media(min-width:1500px){
+  .head{
+    padding:0 36px
+  }.inspector{
+    padding:30px 26px
+  }.section{
+    padding-bottom:24px;
+    margin-bottom:24px
+  }.group{
+    padding:10px 7px
+  }
+}
+@media(max-width:920px){
+  .brand span{
+    display:none
+  }.head{
+    grid-template-columns:1fr auto minmax(45px,.5fr);
+    padding:0 15px;
+    gap:4px
+  }.tabs{
+    gap:3px
+  }.inspector{
+    width:245px;
+    padding:20px 16px
+  }.heading{
+    left:20px
+  }.viewstatus{
+    display:none
+  }
+}
+@media(max-width:700px){
+  .app{
+    min-height:100dvh;
+    height:auto;
+    overflow:visible
+  }.head{
+    height:auto;
+    grid-template-columns:1fr auto;
+    grid-template-rows:52px 41px;
+    padding:0 14px
+  }.brand strong{
+    font-size:17px
+  }.brand svg{
+    width:29px;
+    height:29px
+  }.brand span{
+    display:inline
+  }.actions{
+    grid-column:2;
+    grid-row:1
+  }.tabs{
+    grid-column:1/-1;
+    grid-row:2;
+    justify-content:space-between;
+    width:100%
+  }.tab{
+    flex:1;
+    font-size:13px
+  }.body{
+    display:block
+  }.stage{
+    height:clamp(380px,65dvh,690px)
+  }.heading{
+    top:17px;
+    left:17px
+  }.heading h1{
+    font-size:24px;
+    margin-bottom:5px
+  }.stage-foot{
+    bottom:13px;
+    left:14px;
+    right:11px
+  }.inspector{
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:start;
+    border-left:0;
+    border-top:1px solid #455158;
+    gap:15px 20px;
+    padding:20px 17px
+  }.section{
+    margin:0;
+    padding:0;
+    border:0
+  }.section:last-child{
+    grid-column:1/-1;
+    border-top:1px solid #354147;
+    padding-top:13px
+  }.section h2{
+    margin-bottom:8px
+  }.metric{
+    font-size:13px;
+    gap:6px
+  }.metric b{
+    font-size:12px
+  }.group{
+    font-size:13px;
+    padding:6px 2px
+  }.ruler{
+    font-size:10px
+  }
+}
+@media(max-width:920px){
+  .viewstatus{
+    display:flex;
+    top:18px;
+    right:12px
+  }.viewstatus>i,
+  .viewstatus>#projection-label{
+    display:none
+  }.focus-select{
+    font-size:12px;
+    max-width:122px
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  *{
+    scroll-behavior:auto!important
+  }
+}
+.years{
+  display:flex;
+  margin-bottom:10px;
+  border:1px solid #455155;
+  border-radius:5px;
+  overflow:hidden
+}.years button{
+  flex:1;
+  border:0;
+  border-right:1px solid #39484e;
+  background:transparent;
+  color:#b6c1c0;
+  padding:5px 0;
+  font:12px var(--mono)
+}.years button:last-child{
+  border:0
+}.years button[aria-pressed=true]{
+  color:#ffdbac;
+  background:#36403e
+}.years button:hover{
+  color:white
+}.years .yr{
+  font:11px var(--sans);
+  margin-left:3px
+}
+</style></head><body>
+<div class="app" id="app"><header class="head"><div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M3 25 27 6l12 4-23 21zM7 29l10 5 18-16M12 34l6 3 14-13M20 12l7 3M13 18l8 3"/></svg><div><strong>Yuli Dyson Swarm</strong><span>v2 · Engineering atlas</span></div></div><nav class="tabs" role="tablist" aria-label="Select model" id="tabs"></nav><div class="actions"><button class="icon-btn" id="help-button" aria-label="Controls" title="Controls" aria-expanded="false"></button><button class="icon-btn" id="fullscreen" aria-label="Enter full screen" title="Full screen"></button></div></header>
+<main class="body"><section class="stage" aria-labelledby="scene-title"><canvas id="viewport" tabindex="0" aria-label="Interactive 3D engineering model with rotation, pan and zoom"></canvas><div class="heading"><h1 id="scene-title"></h1><div class="scene-caption" id="caption"></div></div><div class="viewstatus"><i></i><span id="projection-label"></span><select class="focus-select" id="focus" aria-label="Inspect a part"></select></div><div class="stage-foot"><div class="ruler" aria-hidden="true"><span id="ruler-label"></span><div class="ruler-line" id="ruler-line"></div></div><div class="toolbar" aria-label="Camera controls"><select id="view" aria-label="View"><option value="home">Oblique</option><option value="back">Rear</option><option value="top">Top</option><option value="side">Side</option><option value="front">Front</option><option value="free" hidden>Free</option></select><button class="icon-btn" id="minus" title="Zoom out" aria-label="Zoom out"></button><button class="icon-btn" id="plus" title="Zoom in" aria-label="Zoom in"></button><button class="icon-btn" id="project" title="Toggle orthographic and perspective views" aria-label="Orthographic" aria-pressed="false"></button><button class="icon-btn" id="reset" title="Reset camera" aria-label="Reset camera"></button></div></div><div class="help" id="help"><button class="icon-btn" id="close-help" aria-label="Close controls"></button><h2>Controls</h2><div><span>Rotate</span><span>Drag or swipe</span></div><div><span>Zoom</span><span>Wheel or pinch</span></div><div><span>Pan</span><span>Shift-drag or use two fingers</span></div><div><span>Keyboard</span><span>Arrows rotate, ± zooms</span></div><div><span>Reset</span><span>Double-click or press R</span></div></div><div class="stage-note" role="status" id="notice"></div><div class="nogl" id="nogl" style="display:block">Loading models…</div></section>
+<aside class="inspector" aria-label="Model inspector"><section class="section"><h2><span id="configicon"></span>Design parameters</h2><div class="years" id="years" role="group" aria-label="Years in service"></div><div id="metrics"></div></section><section class="section"><h2><span id="layericon"></span>Layers</h2><div id="layers"></div></section><section class="section"><h2><span id="opticicon"></span><span id="note-title">Optics and scale</span></h2><p class="caption" id="description"></p><div class="legend" id="legend"></div><p class="aux" id="aux"></p></section></aside></main></div>
+<script>
+'use strict';
+(async()=>{
+  const MODEL = __MODEL__;
+  const $=s=>document.getElementById(s);
+  const paths={
+    near:'M2 16 16 5l6 2-14 11zM5 19l4 2 10-8',
+    far:'M3 6h18v9H3zM9 6v9m6-9v9m-3 0v4m-4 1h8',
+    system:'M3 15c-2-5 12-15 17-11s-7 16-13 15c-2 0-4-1-4-4zm7-3a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+    help:'M12 22a10 10 0 1 0 0-20 10 10 0 1 0 0 20zm-3-13a3 3 0 0 1 6 0c0 3-3 3-3 6m0 3h.01',
+    fullscreen:'M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5',
+    outscreen:'M8 3v5H3m13-5v5h5m0 8h-5v5M3 16h5v5',
+    close:'M5 5l14 14m0-14L5 19',
+    plus:'M5 12h14m-7-7v14',
+    minus:'M5 12h14',
+    reset:'M4 10a8 8 0 1 1 1 8m-2-7h5m-5 0V6',
+    project:'m3 7 9-4 9 4v10l-9 4-9-4zm0 0 9 4 9-4m-9 4v10',
+    layer:'m2 8 10-5 10 5-10 5zm0 5 10 5 10-5m-20 4 10 5 10-5',
+    config:'M3 7h7m4 0h7m-9-3v6M3 17h12m4 0h2m-4-3v6',
+    optics:'M3 5l10 10 8-12m-15 15 11-5',
+    eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7zm7 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
+    eyeoff:'M3 3l18 18M2 12s2-3 4-5m5-2c6 0 11 7 11 7s-2 3-4 5m-4 2c-6 1-12-7-12-7'
+  };
+  function icon(key){
+    return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[key]}"></path></svg>`;
+  }
+  for(const [id,key] of Object.entries({
+    'help-button':'help',
+    fullscreen:'fullscreen',
+    'close-help':'close',
+    plus:'plus',
+    minus:'minus',
+    reset:'reset',
+    project:'project',
+    layericon:'layer',
+    configicon:'config',
+    opticicon:'optics'
+  })) $(id).innerHTML=icon(key);
+  const scenes={
+    near:{
+      label:'Reflector',
+      title:'Inner reflector assembly',
+      caption:'SOLAR REFLECTOR  /  0.05 AU',
+      groups:{
+        optics:'Mirror arrays',
+        frame:'Primary structure',
+        thermal:'Cooling and radiators',
+        service:'Actuators and access',
+        rays:'Sample rays'
+      },
+      note:'The Sun has an angular radius of 5.34°. A mirror turns the central ray by 60° and preserves the angular spread of sunlight.',
+      aux:'Four arrays contain 128 cassettes with 256 slats in a 454 × 258 × 33 km envelope. Four shaded radiator wings each carry 12 louvres. Film, pipe and support thicknesses are exaggerated. Lighting highlights the structure.'
+    },
+    far:{
+      label:'Converter',
+      title:'Outer conversion unit',
+      caption:'POWER CONVERSION  /  1.00 AU',
+      groups:{
+        optics:'Photovoltaic arrays',
+        frame:'Structure',
+        thermal:'Heat transfer and radiators',
+        service:'Converters and emitters',
+        rays:'Sample rays'
+      },
+      note:'Solar cells power a 1130 nm laser. Frequency doubling converts part of the beam to 565 nm.',
+      aux:'Each edge cell has 9,800 km² of solar cells. Four banks of 68 radiator blades in total provide about 68,600 km² of two-sided emitting area. Pipes, equipment and blade thicknesses are enlarged.'
+    },
+    system:{
+      label:'Orbits',
+      title:'Swarm orbits',
+      caption:'SWARM GEOMETRY  /  HELIOCENTRIC',
+      groups:{
+        optics:'Collectors and receivers',
+        frame:'Reference orbits',
+        thermal:'Thermal control',
+        service:'Star and reference geometry',
+        rays:'Sample beam paths'
+      },
+      note:'Collectors orbit at 0.05 au. The eight fields have radii of 0.09 au. Their centres lie at the vertices of a cube inscribed in a sphere of radius 1 au.',
+      aux:'Opposite fields share an orbital plane. The 145 enlarged markers sample the collectors. Both chief rays turn through 47.1°. The star and field discs are drawn to scale.'
+    }
+  };
+  const dataYear=[0,40,100],
+  tempNear=[257.2,274.1,304.1],
+  tempFar=[535.9,542.4,552.5],
+  pOut=[2.885,2.260,1.359];
+  const styleByGroup={
+    optics:'#a6bdcc',
+    frame:'#c6a474',
+    thermal:'#788890',
+    service:'#bdc9c6',
+    rays:'#ecc57f'
+  };
+  const canvas=$('viewport');
+  let active='near',
+  epoch=0,
+  orthographic=false,
+  visible={
+  },
+  scene=null,
+  meta=null,
+  partData=[],
+  size={
+    w:1,
+    h:1
+  },
+  basis=null,
+  dist=2,
+  initialDist=2,
+  pivot=[0,0,0],
+  yaw=0,
+  pitch=0,
+  needsFrame=false;
+  const tanHalf=Math.tan(31*Math.PI/360),
+  dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+  sub=(a,b)=>a.map((v,i)=>v-b[i]),
+  add=(a,b)=>a.map((v,i)=>v+b[i]),
+  mul=(a,t)=>a.map(v=>v*t),
+  unit=a=>mul(a,1/(Math.hypot(...a)||1)),
+  cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
+  clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
+  let gl=canvas.getContext('webgl',{
+    alpha:true,
+    antialias:true,
+    premultipliedAlpha:false,
+    preserveDrawingBuffer:false,
+    depth:true,
+    powerPreference:'high-performance'
+  }),
+  ctx=null,
+  program=null,
+  uni={
+  },
+  aPosition,
+  aNormal;
+  const vs=`precision highp float;
+attribute vec3 aPosition,aNormal;uniform vec3 uOrigin,uRight,uUp,uLook,uEye;uniform float uInv,uOrtho,uDistance,uAspect,uTan;
+varying vec3 vN,vV,vP;
+void main(){vec3 p=(aPosition-uOrigin)*uInv;vec3 e=p-uEye;float z=-dot(e,uLook);float w=mix(z,uDistance,uOrtho);float n=max(0.000004,uDistance*0.025);float f=max(15.,uDistance+9.);float cz=mix((f+n)/(f-n)*z-2.*f*n/(f-n),((2.*z-n-f)/(f-n))*uDistance,uOrtho);gl_Position=vec4(dot(e,uRight)/uTan/uAspect,dot(e,uUp)/uTan-0.06*w,cz,w);vN=aNormal;vV=-e;vP=p;}`;
+  const fs=`precision mediump float;
+varying vec3 vN,vV,vP;uniform vec3 uColor;uniform float uMetal,uRough,uEmit,uOptic,uRay;
+float spec(vec3 n,vec3 v,vec3 l,float expn){return pow(max(0.,dot(n,normalize(l+v))),expn);} 
+void main(){vec3 n=normalize(vN),v=normalize(vV);if(dot(n,v)<0.)n=-n;vec3 r=reflect(-v,n);vec3 sun=normalize(vec3(-.39,.79,.42));vec3 cool=normalize(vec3(.7,.32,-.56));float key=max(0.,dot(n,sun)),fill=max(0.,dot(n,cool));float hemi=.5+.5*n.y;float fres=pow(1.-max(0.,dot(n,v)),3.);float rough=clamp(uRough,.015,1.);vec3 base=pow(max(uColor,vec3(.001)),vec3(2.05));
+vec3 diffus=base*(.46+.33*hemi+1.13*key+ .26*fill);float band=dot(r,normalize(vec3(.13,.90,.39)));float sky=smoothstep(-.37,.70,band);float ribbon=exp(-abs(band-.27)*mix(22.,5.,rough))*(.7+.3*smoothstep(-.6,.8,r.x));float wide=exp(-abs(dot(r,normalize(vec3(-.59,.44,.68)))-.48)*mix(8.,3.8,rough));vec3 env=mix(vec3(.095,.16,.20),vec3(.51,.67,.75),sky)+vec3(.95,.78,.57)*ribbon+vec3(.24,.32,.36)*wide;float sp=spec(n,v,sun,mix(180.,9.,rough))*(1.5-.85*rough);float sweep=smoothstep(-.035,.35,band);vec3 opticalEnv=mix(vec3(.105,.21,.30),vec3(1.12,1.03,.87),sweep)+vec3(.34,.43,.46)*ribbon;env=mix(env,opticalEnv,.85*uOptic);vec3 metallic=base*(.16+.24*key+env*1.3)+vec3(.88,.83,.72)*sp;vec3 col=mix(diffus,metallic,uMetal)+(vec3(.18,.23,.24)*fres*(.25+.55*uMetal));col+=base*uEmit*1.9;col=mix(col,.40*base+1.25*base*max(.55,uEmit),uRay);col=pow(max(col/(1.+.44*col),vec3(0.)),vec3(1./2.15));gl_FragColor=vec4(col,1.);}`;
+  function shader(type,code){
+    const s=gl.createShader(type);
+    gl.shaderSource(s,code);
+    gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s)||'Shader initialisation failed');
+    return s;
+  }
+  if(gl){
+    program=gl.createProgram();
+    gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));
+    gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));
+    gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    aPosition=gl.getAttribLocation(program,'aPosition');
+    aNormal=gl.getAttribLocation(program,'aNormal');
+    for(const nm of ['Origin','Right','Up','Look','Eye','Inv','Ortho','Distance','Aspect','Tan','Color','Metal','Rough','Emit','Optic','Ray'])uni[nm]=gl.getUniformLocation(program,'u'+nm);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+    gl.disable(gl.CULL_FACE);
+    gl.enableVertexAttribArray(aPosition);
+    gl.enableVertexAttribArray(aNormal);
+    gl.clearColor(0,0,0,0);
+  }
+  else{
+    ctx=canvas.getContext('2d');
+  }
+  function decode(b64){
+    const raw=atob(b64),
+    u=new Uint8Array(raw.length);
+    for(let i=0;
+    i<raw.length;
+    i++)u[i]=raw.charCodeAt(i);
+    return new Float32Array(u.buffer);
+  }
+  const cache={
+  };
+  function dataFor(key){
+    if(cache[key])return cache[key];
+    const s=MODEL.scenes[key];
+    return cache[key]=s.parts.map(part=>{
+      const a=decode(part.data),
+      m=MODEL.materials[part.material];
+      let buf;
+      if(gl){
+        buf=gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+        gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);
+      }
+      const samples=[];
+      const step=Math.max(1,Math.floor(part.count/400));
+      for(let j=0;
+      j<part.count;
+      j+=step){
+        const i=6*j;
+        samples.push([a[i],a[i+1],a[i+2]]);
+      }
+      return {
+        group:part.group,
+        material:part.material,
+        count:part.count,
+        a:gl?null:a,
+        m,
+        buf,
+        samples
+      };
+    });
+  }
+  function cameraBasis(){
+    const look=[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)];
+    const right=unit(cross([0,1,0],look)),
+    up=cross(look,right);
+    return{
+      right,
+      up,
+      look,
+      eye:add(pivot,mul(look,dist))
+    };
+  }
+  function target(){
+    return meta.target||[0,0,0];
+  }
+  function span(){
+    return meta.span||1;
+  }
+  function fit(){
+    const b=cameraBasis(),
+    aspect=size.w/size.h;
+    let edge=.12;
+    for(const p of partData){
+      if(p.group==='rays')continue;
+      for(const pos of p.samples){
+        const v=mul(sub(pos,target()),1/span()),
+        z=orthographic?0:dot(v,b.look);
+        edge=Math.max(edge,z+Math.abs(dot(v,b.right))/(tanHalf*aspect*.90),z+Math.abs(dot(v,b.up))/(tanHalf*.69));
+      }
+    }
+    return edge*1.02;
+  }
+  function preset(name='home',reset=false){
+    $('focus').value='';
+    $('caption').textContent=scenes[active].caption;
+    const dir=name==='back'?unit([.8,-.55,.75]):name==='top'?[0,1,.0002]:name==='side'?[1,.02,0]:name==='front'?[0,0,1]:unit(meta.camera||[.83,.64,1]);
+    yaw=Math.atan2(dir[0],dir[2]);
+    pitch=Math.asin(clamp(dir[1],-1,1));
+    pivot=[0,0,0];
+    if(reset)orthographic=false;
+    dist=initialDist=fit();
+    $('view').value=name;
+    $('project').setAttribute('aria-pressed',String(orthographic));
+    $('projection-label').textContent=orthographic?'Orthographic':'Perspective';
+    invalidate();
+  }
+  function invalidate(){
+    if(!needsFrame){
+      needsFrame=true;
+      requestAnimationFrame(draw);
+    }
+  }
+  function resize(refit=false){
+    const r=canvas.getBoundingClientRect(),
+    dpr=Math.min(1.75,devicePixelRatio||1),
+    w=Math.max(1,r.width),
+    h=Math.max(1,r.height);
+    if(w===size.w&&h===size.h&&!refit)return;
+    size={
+      w,
+      h
+    };
+    canvas.width=Math.round(w*dpr);
+    canvas.height=Math.round(h*dpr);
+    if(scene){
+      if(refit||($('view').value==='home'&&Math.abs(dist-initialDist)<.001))dist=initialDist=fit();
+      invalidate();
+    }
+  }
+  function projected(pos){
+    const b=basis,
+    rel=sub(mul(sub(pos,target()),1/span()),b.eye),
+    z=-dot(rel,b.look),
+    w=orthographic?dist:z;
+    return [size.w*.5+dot(rel,b.right)*size.h/(2*tanHalf*w),size.h*.53-dot(rel,b.up)*size.h/(2*tanHalf*w),z];
+  }
+  function softRender(){
+    const dpr=canvas.width/size.w;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,size.w,size.h);
+    const tris=[];
+    for(const p of partData){
+      if(!visible[p.group])continue;
+      const a=p.a;
+      for(let i=0;
+      i<p.count*6;
+      i+=18){
+        const pts=[0,6,12].map(d=>projected([a[i+d],a[i+d+1],a[i+d+2]]));
+        if(pts.some(v=>v[2]<=0))continue;
+        const [v0,v1,v2]=pts;
+        const ar=(v1[0]-v0[0])*(v2[1]-v0[1])-(v1[1]-v0[1])*(v2[0]-v0[0]);
+        if(Math.abs(ar)<.4)continue;
+        const n=[a[i+3],a[i+4],a[i+5]],
+        sun=Math.abs(dot(n,[-.39,.79,.42])),
+        light=.68+.38*sun+.18*(p.m.emit||0);
+        const rgb=p.m.color.map(x=>Math.round(255*Math.min(1,x*light)));
+        tris.push([v0,v1,v2,(v0[2]+v1[2]+v2[2])/3,'rgb('+rgb.join(',')+')']);
+      }
+    }
+    tris.sort((a,b)=>b[3]-a[3]);
+    for(const t of tris){
+      ctx.fillStyle=t[4];
+      ctx.beginPath();
+      ctx.moveTo(t[0][0],t[0][1]);
+      ctx.lineTo(t[1][0],t[1][1]);
+      ctx.lineTo(t[2][0],t[2][1]);
+      ctx.fill();
+    }
+  }
+  function draw(){
+    needsFrame=false;
+    if(!scene)return;
+    basis=cameraBasis();
+    if(gl){
+      gl.viewport(0,0,canvas.width,canvas.height);
+      gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      for(const [k,v] of Object.entries({
+        Origin:target(),
+        Right:basis.right,
+        Up:basis.up,
+        Look:basis.look,
+        Eye:basis.eye
+      }))gl.uniform3fv(uni[k],v);
+      for(const [k,v] of Object.entries({
+        Inv:1/span(),
+        Ortho:orthographic?1:0,
+        Distance:dist,
+        Aspect:size.w/size.h,
+        Tan:tanHalf
+      }))gl.uniform1f(uni[k],v);
+      for(const p of partData){
+        if(!visible[p.group])continue;
+        gl.bindBuffer(gl.ARRAY_BUFFER,p.buf);
+        gl.vertexAttribPointer(aPosition,3,gl.FLOAT,false,24,0);
+        gl.vertexAttribPointer(aNormal,3,gl.FLOAT,false,24,12);
+        gl.uniform3fv(uni.Color,p.m.color);
+        for(const [k,v] of Object.entries({
+          Metal:p.m.metal||0,
+          Rough:p.m.rough||.05,
+          Emit:p.m.emit||0,
+          Optic:p.material.startsWith('mirror')?1:0,
+          Ray:p.group==='rays'?1:0
+        }))gl.uniform1f(uni[k],v);
+        gl.drawArrays(gl.TRIANGLES,0,p.count);
+      }
+    }
+    else if(ctx)softRender();
+    updateRuler();
+  }
+  function updateRuler(){
+    const unitsPerPixel=2*tanHalf*dist*span()/size.h;
+    const max=unitsPerPixel*(size.w<480?61:98),
+    pow=10**Math.floor(Math.log10(max)),
+    s=[5,2,1].map(t=>t*pow).find(n=>n<=max)||pow/2;
+    const unitName=meta.unit||'km';
+    $('ruler-label').textContent=`${Number(s.toPrecision(4))} ${unitName}`;
+    $('ruler-line').style.width=(s/unitsPerPixel)+'px';
+    $('ruler-line').title='Scale at the centre of the view';
+  }
+  function metric(name,value){
+    const row=document.createElement('div');
+    row.className='metric';
+    const k=document.createElement('span'),
+    v=document.createElement('b');
+    k.textContent=name;
+    v.innerHTML=value;
+    row.append(k,v);
+    return row;
+  }
+  function readings(){
+    const list=active==='near'?[['Orbital radius','0.05 au'],['Chief-ray deflection','60°'],['Initial absorptance','10<sup>−5</sup>'],['Reference mirror',tempNear[epoch].toFixed(1)+' K']]:active==='far'?[['Receiver pitch','100 km'],['Wavelength','1130 → 565 nm'],['PV and gain medium','560 / 350 K'],['Radiator',tempFar[epoch].toFixed(1)+' K']]:[['Orbital radii','0.05 / 1 au'],['Field radius','0.09 au'],['Intercepted power','10<sup>26</sup> W'],['Delivered power',pOut[epoch].toFixed(3)+' × 10<sup>24</sup> W']];
+    $('metrics').replaceChildren(...list.map(v=>metric(...v)));
+    for(const b of $('years').children)b.setAttribute('aria-pressed',String(+b.dataset.value===epoch));
+  }
+  function makePalette(colors,labels){
+    const frag=document.createDocumentFragment();
+    colors.forEach((c,i)=>{
+      const a=document.createElement('span'),
+      b=document.createElement('b');
+      b.style.background=c;
+      a.append(b,document.createTextNode(labels[i]));
+      frag.append(a);
+    });
+    return frag;
+  }
+  function legend(){
+    const l=$('legend');
+    if(!visible.rays){
+      l.replaceChildren();
+      return;
+    }
+    if(active==='near')l.replaceChildren(makePalette(['#fac774','#99deed'],['Incident sunlight','Reflected sunlight']));
+    else if(active==='far')l.replaceChildren(makePalette(['#fac774','#b6ec69','#628b9a'],['Sunlight','565 nm','Residual 1130 nm']));
+    else l.replaceChildren(makePalette(['#fac774','#99deed'],['Incident sunlight','Reflected sunlight']));
+  }
+  function layers(){
+    const list=$('layers');
+    list.replaceChildren();
+    for(const g of ['optics','thermal','frame','service','rays']){
+      if(!partData.some(p=>p.group===g))continue;
+      const label=scenes[active].groups[g],
+      button=document.createElement('button');
+      button.className='group';
+      button.type='button';
+      button.setAttribute('aria-label',label);
+      function render(){
+        button.setAttribute('aria-pressed',String(visible[g]));
+        button.innerHTML=`<i class="sw" style="background:${styleByGroup[g]}"></i><span class="gname">${label}</span><span class="eye">${icon(visible[g]?'eye':'eyeoff')}</span>`;
+        button.title=(visible[g]?'Hide ':'Show ')+label;
+      }
+      render();
+      button.addEventListener('click',()=>{
+        visible[g]=!visible[g];
+        render();
+        legend();
+        invalidate();
+      });
+      list.append(button);
+    }
+  }
+  const spots={
+    near:[['Mirror cassette',[-114,0,-59],[.48,.94,.63],126,'Two slats share a support frame'],['Radiator wing',[216,-23,36],[.72,.34,.82],88,'Sunshade, louvres and twin heat pipes'],['Service spine',[0,-4,0],[.51,-.33,.83],130,'Truss, main lines and access lane']],
+    far:[['Receiver cell',[0,0,0],[.55,1.1,.8],206,'Photovoltaic array with 100 km pitch'],['Laser aperture',[-56,-6,0],[-.57,-.70,.65],142,'565 nm output and residual 1130 nm light'],['Radiator back',[112,-10,2],[-.52,-.81,.90],200,'Distribution pipes and panel supports']],
+    system:[['Collectors',[0,0,0],[1,.61,.38],.27,'Collectors at 0.05 au'],['Receiver fields',[-1/Math.sqrt(3),1/Math.sqrt(3),1/Math.sqrt(3)],[-.67,1,.59],.49,'Field radius of 0.09 au']]
+  };
+  function focusList(){
+    const list=$('focus');
+    list.replaceChildren();
+    const zero=document.createElement('option');
+    zero.value='';
+    zero.textContent='Inspect a part';
+    list.append(zero);
+    spots[active].forEach((s,i)=>{
+      const o=document.createElement('option');
+      o.value=String(i);
+      o.textContent=s[0];
+      list.append(o);
+    });
+  }
+  $('focus').onchange=e=>{
+    if(e.target.value===''){
+      preset('home',true);
+      return;
+    }
+    const spot=spots[active][+e.target.value],
+    d=unit(spot[2]);
+    pivot=mul(sub(spot[1],target()),1/span());
+    yaw=Math.atan2(d[0],d[2]);
+    pitch=Math.asin(d[1]);
+    dist=spot[3]/span()*Math.max(1,.77/(size.w/size.h));
+    $('view').value='free';
+    $('caption').textContent=spot[4];
+    invalidate();
+  };
+  function choose(key){
+    active=key;
+    scene=MODEL.scenes[key];
+    meta=scene.meta;
+    partData=dataFor(key);
+    focusList();
+    visible={
+      optics:true,
+      thermal:true,
+      frame:true,
+      service:true,
+      rays:key==='system'
+    };
+    for(const b of $('tabs').children)b.setAttribute('aria-selected',String(b.dataset.key===key));
+    $('scene-title').textContent=scenes[key].title;
+    $('caption').textContent=scenes[key].caption;
+    $('description').textContent=scenes[key].note;
+    $('aux').textContent=scenes[key].aux;
+    $('note-title').textContent=key==='system'?'Orbits and scale':'Optics and scale';
+    layers();
+    legend();
+    readings();
+    preset('home',true);
+  }
+  for(const [key,info] of Object.entries(scenes)){
+    const b=document.createElement('button');
+    b.type='button';
+    b.setAttribute('role','tab');
+    b.dataset.key=key;
+    b.className='tab';
+    b.innerHTML=icon(key)+'<span>'+info.label+'</span>';
+    b.onclick=()=>choose(key);
+    $('tabs').append(b);
+  }
+  for(const [i,y] of dataYear.entries()){
+    const b=document.createElement('button');
+    b.type='button';
+    b.dataset.value=String(i);
+    b.setAttribute('aria-label','Performance in year '+y);
+    b.innerHTML=y+'<span class="yr"> yr</span>';
+    b.onclick=()=>{
+      epoch=i;
+      readings();
+    };
+    $('years').append(b);
+  }
+  function zoom(k){
+    dist=clamp(dist*k,.006,12);
+    invalidate();
+  }
+  function orbit(dx,dy){
+    yaw-=dx*.006;
+    pitch=clamp(pitch+dy*.006,-Math.PI/2+.001,Math.PI/2-.001);
+    $('view').value='free';
+    invalidate();
+  }
+  function pan(dx,dy){
+    const b=cameraBasis(),
+    q=2*tanHalf*dist/size.h;
+    pivot=add(pivot,add(mul(b.right,-dx*q),mul(b.up,dy*q)));
+    $('view').value='free';
+    invalidate();
+  }
+  const pointers=new Map();
+  let panHeld=false,
+  gesture=null;
+  function currentGesture(){
+    if(pointers.size!==2)return null;
+    const [a,b]=[...pointers.values()];
+    return{
+      x:(a.x+b.x)/2,
+      y:(a.y+b.y)/2,
+      len:Math.hypot(a.x-b.x,a.y-b.y)
+    };
+  }
+  canvas.onpointerdown=e=>{
+    if(e.button===1)e.preventDefault();
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId,{
+      x:e.clientX,
+      y:e.clientY
+    });
+    panHeld=e.button===1||e.button===2||e.shiftKey;
+    gesture=currentGesture();
+  };
+  canvas.onpointermove=e=>{
+    const old=pointers.get(e.pointerId);
+    if(!old)return;
+    pointers.set(e.pointerId,{
+      x:e.clientX,
+      y:e.clientY
+    });
+    if(pointers.size===1){
+      if(panHeld||e.shiftKey)pan(e.clientX-old.x,e.clientY-old.y);
+      else orbit(e.clientX-old.x,e.clientY-old.y);
+    }
+    else{
+      const g=currentGesture();
+      if(g&&gesture){
+        if(g.len>4&&gesture.len>4)zoom(gesture.len/g.len);
+        pan(g.x-gesture.x,g.y-gesture.y);
+      }
+      gesture=g;
+    }
+  };
+  function release(e){
+    pointers.delete(e.pointerId);
+    gesture=currentGesture();
+  }
+  canvas.onpointerup=release;
+  canvas.onpointercancel=release;
+  canvas.onlostpointercapture=release;
+  canvas.oncontextmenu=e=>e.preventDefault();
+  canvas.addEventListener('wheel',e=>{
+    e.preventDefault();
+    zoom(Math.exp(clamp(e.deltaY*(e.deltaMode===1?14:1)*.0012,-.6,.6)));
+  },{
+    passive:false
+  });
+  canvas.ondblclick=()=>preset('home',true);
+  canvas.onkeydown=e=>{
+    if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','+','=','-','r','R'].includes(e.key))e.preventDefault();
+    switch(e.key){
+      case'ArrowLeft':orbit(13,0);
+      break;
+      case'ArrowRight':orbit(-13,0);
+      break;
+      case'ArrowUp':orbit(0,13);
+      break;
+      case'ArrowDown':orbit(0,-13);
+      break;
+      case'+':case'=':zoom(.85);
+      break;
+      case'-':zoom(1.17);
+      break;
+      case'r':case'R':preset('home',true);
+    }
+  };
+  $('plus').onclick=()=>zoom(.78);
+  $('minus').onclick=()=>zoom(1/.78);
+  $('reset').onclick=()=>preset('home',true);
+  $('view').onchange=e=>preset(e.target.value);
+  $('project').onclick=()=>{
+    orthographic=!orthographic;
+    $('project').setAttribute('aria-pressed',String(orthographic));
+    $('projection-label').textContent=orthographic?'Orthographic':'Perspective';
+    invalidate();
+  };
+  function openHelp(on){
+    $('help').classList.toggle('open',on);
+    $('help-button').setAttribute('aria-expanded',String(on));
+  }
+  $('help-button').onclick=()=>openHelp(!$('help').classList.contains('open'));
+  $('close-help').onclick=()=>openHelp(false);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape')openHelp(false);
+  });
+  function toast(text){
+    $('notice').textContent=text;
+    $('notice').classList.add('show');
+    clearTimeout(toast.timer);
+    toast.timer=setTimeout(()=>$('notice').classList.remove('show'),3600);
+  }
+  $('fullscreen').onclick=async()=>{
+    try{
+      if(!document.fullscreenElement){
+        if(!document.documentElement.requestFullscreen){
+          toast('This browser does not support full screen.');
+          return;
+        }
+        await document.documentElement.requestFullscreen();
+      }
+      else await document.exitFullscreen();
+    }
+    catch(_){
+      toast('Full screen is unavailable in this window.');
+    }
+  };
+  document.addEventListener('fullscreenchange',()=>{
+    const on=!!document.fullscreenElement;
+    $('fullscreen').innerHTML=icon(on?'outscreen':'fullscreen');
+    $('fullscreen').setAttribute('aria-label',on?'Exit full screen':'Enter full screen');
+  });
+  resize();
+  choose('near');
+  $('nogl').style.display='none';
+  if(!gl)toast('Software rendering enabled. You can rotate and inspect the model.');
+  new ResizeObserver(()=>resize()).observe(canvas);
+  window.addEventListener('resize',()=>resize());
+})().catch(e=>{
+  const m=document.getElementById('nogl');
+  m.style.display='block';
+  m.textContent='Model unavailable. Try a recent version of Chrome, Edge, Firefox or Safari.';
+  console.error(e);
+});
+</script></body></html>

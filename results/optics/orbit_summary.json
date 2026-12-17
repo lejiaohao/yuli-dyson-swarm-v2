@@ -1,0 +1,7 @@
+{
+  "sampled_epochs": 24,
+  "rays_per_epoch": 65536,
+  "min_sampled_capture": 0.9589214054303073,
+  "max_sampled_packing_utilization": 0.9770155359819619,
+  "scope": "Prescribed circular field-centre paths and instantaneous ray geometry"
+}

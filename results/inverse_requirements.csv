@@ -1,0 +1,10 @@
+﻿parameter,threshold,status,held_fixed,eta_pv_EOL,eta_laser_EOL,eta_nonlinear_EOL
+pv_eta_ref,0.38769327265903863,root_found,Other baseline inputs; rated radiator temperature and design life,0.20546372175852093,0.39925810937968853,0.5594362919435689
+laser_eta_ref_1130,0.45114773146585535,root_found,Other baseline inputs; rated radiator temperature and design life,0.22258514455697487,0.3602487806319857,0.5594362919435689
+nonlinear_efficiency_ref,0.5271789647823955,root_found,Other baseline inputs; rated radiator temperature and design life,0.22258514455697487,0.39925810937968853,0.4915384087475211
+hp_second_law_fraction,0.5312508802932728,root_found,Other baseline inputs; rated radiator temperature and design life,0.22258514455697487,0.39925810937968853,0.5594362919435689
+pv_eta_slope_per_K,0.0018078469948629209,root_found,Other baseline inputs; rated radiator temperature and design life,0.20546372176073707,0.39925810937968853,0.5594362919435689
+downstream_link_efficiency,0.7907699303615141,root_found,Other baseline inputs; rated radiator temperature and design life,0.22258514455697487,0.39925810937968853,0.5594362919435689
+radiator_cold_view,0.719226663226873,root_found,Other baseline inputs; cumulative mass allowance,,,
+radiator_kg_m2,0.5562450863413779,analytic_inverse,Other baseline inputs; cumulative mass allowance,,,
+hp_specific_input_W_kg,5570.143156718615,analytic_inverse,Other baseline inputs; cumulative mass allowance,,,

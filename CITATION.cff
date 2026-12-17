@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this version when using the model or its numerical results."
+type: software
+title: "The Yuli Dyson swarm v2: System design and physical constraints on a stellar-scale laser power network"
+authors:
+  - name: "MegastructureCourier"
+version: "2.0.0"
+repository-code: "https://github.com/lejiaohao/yuli-dyson-swarm-v2"
+license: MIT
+keywords:
+  - Dyson swarm
+  - astroengineering
+  - thermal management
+  - laser power transmission

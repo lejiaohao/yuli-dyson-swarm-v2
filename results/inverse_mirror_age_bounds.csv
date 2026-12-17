@@ -1,0 +1,3 @@
+﻿required_years,alpha0,alpha_limit,maximum_unheated_log_alpha_growth_year,minimum_doubling_years
+40,1e-05,3e-05,0.027465307216702744,25.2371901428583
+100,1e-05,3e-05,0.010986122886681098,63.09297535714575

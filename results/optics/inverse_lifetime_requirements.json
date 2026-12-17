@@ -1,0 +1,11 @@
+{
+  "max_yearly_log_growth_for_40yr": 0.027465307216702744,
+  "max_yearly_log_growth_for_100yr": 0.010986122886681098,
+  "min_doubling_years_40yr": 25.2371901428583,
+  "min_doubling_years_100yr": 63.09297535714575,
+  "thermal_alpha_limit_at_design_temperature": 0.00011910890528149614,
+  "requirement": "Inverse ageing requirement; no measured material lifetime is claimed.",
+  "temperature_K_0": 257.2250077579831,
+  "temperature_K_40": 280.9493473713564,
+  "temperature_K_100": 324.527356614564
+}

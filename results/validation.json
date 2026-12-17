@@ -1,0 +1,7 @@
+{
+  "tests_run": 48,
+  "failures": 0,
+  "errors": 0,
+  "all_passed": true,
+  "purpose": "Conservation identities, root finding, legacy regression and file interfaces"
+}

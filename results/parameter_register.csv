@@ -1,0 +1,96 @@
+﻿key,value,classification,unit,meaning
+version,2.0.0,Metadata,text,Software version
+equation_version,0.5-coupled-1,Metadata,text,Version of the underlying equations
+captured_W,1e+26,Design requirement,W,Stellar power intercepted by all collectors
+required_delivered_W,1e+24,Design requirement,W,Minimum laser power at the user after beam shaping and propagation
+collector_AU,0.05,Geometry and stellar parameters,au,Reference orbital radius of the inner collectors
+receiver_AU,1.0,Geometry and stellar parameters,au,Orbital radius of the receiver field centres
+star_L_W,3.828e+26,Geometry and stellar parameters,W,Stellar luminosity
+geometric_capture,0.958,Geometry and stellar parameters,1,Adopted fraction of reflected light intercepted by active receivers across the sampled orbital epochs
+receiver_area_m2,4.5559159423888424e+21,Geometry and stellar parameters,m²,Total aperture area of the eight fields including gaps
+primary_mass_kg,2.2976454276749698e+21,Geometry and stellar parameters,kg,Installed mass of primary mirrors from the optical geometry
+receiver_kg_m2,2.0,Engineering assumption,kg/m²,Mass of receiver and conversion equipment per unit geometric aperture area
+other_network_mass_kg,5e+21,Engineering assumption,kg,Mass allowance for other fixed network equipment
+direct_receiver_solar_heat_W,5.581224e+24,Geometry and stellar parameters,W,Additional heat absorbed from direct sunlight at the receivers
+mirror_alpha0,1e-05,Engineering assumption,1,Initial mirror absorptance averaged over the solar spectrum and incidence angles
+mirror_alpha_limit,3e-05,Engineering assumption,1,Maximum allowable mirror absorptance
+mirror_transmission,0.005,Engineering assumption,1,Transmitted fraction of incident power
+mirror_scatter0,0.001,Engineering assumption,1,Initial fraction scattered out of the specular beam
+mirror_scatter_per_year,1e-05,Engineering assumption,yr⁻¹,Annual linear increase in the scattered fraction
+mirror_log_damage_per_year,0.008,Engineering assumption,yr⁻¹,Logarithmic growth rate of absorptance at the reference distance
+mirror_alpha_temperature_slope_per_K,0.002,Engineering assumption,K⁻¹,Exponential temperature coefficient of absorptance above 300 K
+mirror_emissivity_per_face,0.02,Engineering assumption,1,Thermal infrared emissivity of each mirror face
+mirror_cold_view_per_face,0.45,Engineering assumption,1,Effective view factor to cold space for each mirror face
+mirror_incidence_cosine,0.62932,Geometry and stellar parameters,1,Cosine of incidence angle for the mirror heat balance
+mirror_aux_W_m2,1.0,Engineering assumption,W/m²,Auxiliary heat load per unit mirror surface area
+mirror_background_K,80.0,Engineering assumption,K,Effective radiative background temperature at the mirror
+mirror_temperature_limit_K,450.0,Engineering assumption,K,Maximum allowable mirror temperature
+wavelength_nm,565,Engineering assumption,nm,Output wavelength after conversion from 1130 nm for the 565 nm design or direct emission at 1000 nm
+pv_temperature_K,560,Engineering assumption,K,Controlled photovoltaic cell temperature
+laser_temperature_K,350,Engineering assumption,K,Controlled temperature of the fundamental laser
+nonlinear_temperature_K,350.0,Engineering assumption,K,Temperature of the frequency doubler and the absorbing elements of the beam shaper
+aux_temperature_K,450.0,Engineering assumption,K,Temperature of the local auxiliary electronics
+radiator_design_K,560,Engineering assumption,K,Rated radiator temperature used to size the installation
+radiator_max_K,700.0,Engineering assumption,K,Upper bound in the search for radiator equilibrium
+pv_eta_ref,0.42,Engineering assumption,1,Initial photovoltaic conversion efficiency at the reference temperature
+pv_eta_ref_K,300.0,Engineering assumption,K,Reference temperature for photovoltaic efficiency
+pv_eta_slope_per_K,0.0015,Engineering assumption,K⁻¹,Exponential temperature coefficient of photovoltaic efficiency loss
+laser_eta_ref_1000,0.6,Engineering assumption,1,Initial reference electrical-to-optical efficiency at 1000 nm
+laser_eta_ref_1130,0.5,Engineering assumption,1,Initial reference electrical-to-optical efficiency at 1130 nm
+laser_eta_ref_K,300.0,Engineering assumption,K,Reference temperature for laser efficiency
+laser_eta_slope_per_K,0.0025,Engineering assumption,K⁻¹,Exponential temperature coefficient of laser efficiency loss
+dc_efficiency,0.97,Engineering assumption,1,DC power collection and distribution efficiency
+nonlinear_efficiency_ref,0.6,Engineering assumption,1,Initial efficiency of frequency doubling to 565 nm
+nonlinear_absorptance0,0.002,Engineering assumption,1,Initial fraction of fundamental power absorbed by the frequency doubler
+beam_shaping_efficiency0,0.9,Engineering assumption,1,Initial fraction of target-wavelength power in the shaped beam
+beam_shaping_absorptance,0.0001,Engineering assumption,1,Fraction of incident target-wavelength power absorbed by the shaper
+downstream_link_efficiency,0.9,Engineering assumption,1,Fraction of launched laser power delivered to the user
+network_electric_fraction,0.15,Engineering assumption,1,Fraction of DC bus power reserved for network operations and transport
+network_local_heat_fraction,0.6,Engineering assumption,1,Fraction of the operating reserve dissipated as local heat
+hp_second_law_fraction,0.6,Engineering assumption,1,Heat-pump cooling coefficient of performance as a fraction of the Carnot value
+hp_cold_approach_K,10.0,Engineering assumption,K,Temperature difference between the component and the evaporator
+hp_hot_approach_K,10.0,Engineering assumption,K,Temperature difference between the condenser and the radiator
+hp_specific_input_W_kg,20000.0,Engineering assumption,W/kg,Rated electrical input per unit mass of the heat-pump system
+hp_capacity_margin,1.1,Engineering assumption,1,Sizing factor for heat-pump electrical input capacity
+radiator_emissivity0,0.8,Engineering assumption,1,Initial radiator emissivity
+radiator_cold_view,0.8,Engineering assumption,1,Effective view factor from radiators to cold space
+radiator_background_K,80.0,Engineering assumption,K,Effective radiative background temperature at the radiators
+radiator_solar_parasitic_W_m2,5.0,Engineering assumption,W/m²,Additional absorbed solar flux per unit emitting area
+radiator_kg_m2,0.5,Engineering assumption,kg/m²,Radiator mass per unit emitting area summed over all faces
+radiator_area_margin,1.05,Engineering assumption,1,Sizing factor for installed radiator area
+design_life_years,100.0,Engineering assumption,yr,Service interval used for sizing at the rated radiator temperature
+pv_age_rate_per_year,0.0008,Engineering assumption,yr⁻¹,Logarithmic photovoltaic degradation rate at the ageing reference temperature
+pv_age_ref_K,500.0,Engineering assumption,K,Reference temperature for photovoltaic ageing
+pv_age_Ea_eV,0.45,Engineering assumption,eV,Activation energy in the photovoltaic ageing model
+laser_age_rate_per_year,0.001,Engineering assumption,yr⁻¹,Logarithmic laser degradation rate at the ageing reference temperature
+laser_age_ref_K,350.0,Engineering assumption,K,Reference temperature for laser ageing
+laser_age_Ea_eV,0.35,Engineering assumption,eV,Activation energy in the laser ageing model
+nonlinear_age_rate_per_year,0.0007,Engineering assumption,yr⁻¹,Logarithmic degradation rate of frequency doubling at the ageing reference temperature
+nonlinear_age_ref_K,350.0,Engineering assumption,K,Reference temperature for frequency-doubler ageing
+nonlinear_age_Ea_eV,0.3,Engineering assumption,eV,Activation energy in the frequency-doubler ageing model
+hp_age_rate_per_year,0.0005,Engineering assumption,yr⁻¹,Logarithmic rate of decline in heat-pump performance relative to Carnot
+radiator_emissivity_age_per_year,0.0005,Engineering assumption,yr⁻¹,Logarithmic rate of decline in radiator emissivity
+radiator_area_loss_per_year,0.0004,Engineering assumption,yr⁻¹,Logarithmic loss rate of effective emitting area
+beam_shape_age_per_year,0.0003,Engineering assumption,yr⁻¹,Logarithmic rate of decline in usable beam-shaper output
+age_severity,1.0,Engineering assumption,1,Common multiplier for material damage rates
+maintenance_fraction,0.1,Design requirement,1,Net deliveries per supply interval as a fraction of installed mass
+maintenance_period_years,40.0,Design requirement,yr,Reference interval for net deliveries
+resource_horizon_years,10000000000.0,Design requirement,yr,Duration of the constant-rate resource calculation
+star_mass_fraction_allowance,0.5,Design requirement,1,Maximum net withdrawal as a fraction of initial stellar mass
+compensation_reserve_solar,0.016170824211988163,Geometry and stellar parameters,M☉,Propellant reserved for mirror recoil compensation over the resource interval
+compensation_electric_W,9.15843382198372e+23,Geometry and stellar parameters,W,"Electrical power for accelerating compensation propellant, excluding star lifting"
+delivery_terminal_speed_m_s,50000.0,Engineering assumption,m/s,Terminal relative speed of cargo in the inner network
+delivery_exhaust_speed_m_s,899377.3740000001,Engineering assumption,m/s,Exhaust speed for braking cargo in the inner network
+delivery_special_loss_fraction,0.05,Engineering assumption,1,Additional losses as a fraction of gross dispatched mass
+delivery_drive_efficiency,0.5,Engineering assumption,1,Efficiency of converting braking power into exhaust kinetic energy
+far_network_mass_kg,1e+19,Engineering assumption,kg,Installed mass allocated to the outer network
+far_terminal_speed_m_s,1713099.759914345,Engineering assumption,m/s,Terminal relative speed of cargo in the outer network
+far_exhaust_speed_m_s,2997924.58,Engineering assumption,m/s,Exhaust speed for braking cargo in the outer network
+delivery_launch_efficiency,0.5,Engineering assumption,1,Efficiency of converting launch power into cargo kinetic energy
+starlift_efficiency,0.5,Engineering assumption,1,Efficiency of converting electrical energy into gravitational potential energy
+other_operations_W,2e+23,Engineering assumption,W,Electrical power for other network operations
+fresh_heavy_fraction_of_net_delivery,0.01,Engineering assumption,1,Fraction of net delivery mass supplied as newly extracted heavy elements
+initial_hardware_heavy_fraction,0.7,Engineering assumption,1,Heavy-element mass fraction of initial hardware
+stellar_heavy_fraction,0.014,Engineering assumption,1,Heavy-element mass fraction of the host star
+max_radiator_area_fraction_shell,0.5,Engineering assumption,1,Maximum emitting area relative to a sphere at the receiver orbital radius
+remarks,"All efficiency-temperature, degradation and specific mass parameters are conditional requirements. No experimentally established 100-year material life is claimed.",Metadata,text,Notes on input assumptions

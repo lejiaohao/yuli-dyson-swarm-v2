@@ -1,0 +1,10 @@
+{
+  "ray_direction_norm_error": 7.771561172376096e-16,
+  "pairwise_angle_dot_error": 1.1102230246251565e-16,
+  "relative_energy_balance_error": 0.0,
+  "outward_primary_fraction": 1.0,
+  "louver_collision_total": 0,
+  "logistics_unchanged": true,
+  "baseline_output_over_1e25": true,
+  "baseline_depletion_under_half_sun": true
+}
